@@ -71,6 +71,8 @@ public class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(IsMicTab));
             OnPropertyChanged(nameof(IsVoiceTab));
             OnPropertyChanged(nameof(IsGamerTab));
+            OnPropertyChanged(nameof(IsSensorsTab));
+            if (_selectedTabIndex == 5) Sensors.EnsureStarted();
         }
     }
     public bool IsEqTab => _selectedTabIndex == 0;
@@ -78,9 +80,13 @@ public class MainViewModel : INotifyPropertyChanged
     public bool IsMicTab => _selectedTabIndex == 2;
     public bool IsVoiceTab => _selectedTabIndex == 3;
     public bool IsGamerTab => _selectedTabIndex == 4;
+    public bool IsSensorsTab => _selectedTabIndex == 5;
 
     /// <summary>The integrated gaming-tweak engine, surfaced as the Gamer Mode tab.</summary>
     public SonicEdge.Gaming.GamerModeViewModel GamerMode { get; } = new();
+
+    /// <summary>Live CPU/GPU/motherboard temps and fan speeds (Fans &amp; Sensors tab).</summary>
+    public SensorsViewModel Sensors { get; } = new();
 
     // ---- Collections & selections -------------------------------------------------
     public ObservableCollection<EqBand> Bands { get; }
@@ -532,7 +538,7 @@ public class MainViewModel : INotifyPropertyChanged
         _selectedPreset = Presets.FirstOrDefault(p => p.Name == s.PresetName);
         OnPropertyChanged(nameof(SelectedPreset));
 
-        SelectedTabIndex = Math.Clamp(s.SelectedTabIndex, 0, 4);
+        SelectedTabIndex = Math.Clamp(s.SelectedTabIndex, 0, 5);
 
         _savedDeviceId = s.DeviceId;
         _savedMicId = s.MicId;

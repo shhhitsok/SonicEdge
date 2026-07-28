@@ -125,6 +125,12 @@
                                 <TextBlock Text="Gamer Mode" VerticalAlignment="Center" />
                             </StackPanel>
                         </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE950;" FontFamily="Segoe MDL2 Assets" FontSize="15" Width="28" VerticalAlignment="Center" />
+                                <TextBlock Text="Fans &amp; Sensors" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </ListBoxItem>
                     </ListBox>
                 </DockPanel>
             </Border>
@@ -612,6 +618,54 @@
                                              TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                                              HorizontalScrollBarVisibility="Disabled" TextChanged="GamerLog_TextChanged" />
                                 </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- ===== Fans & Sensors tab ===== -->
+                        <Grid Visibility="{Binding IsSensorsTab, Converter={StaticResource BoolToVis}}">
+                            <StackPanel DataContext="{Binding Sensors}">
+                                <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"
+                                           Text="Live temperatures and fan speeds for your CPU, GPU and motherboard. Monitoring only — set fan curves in your BIOS or vendor app. Not every board reports every fan." />
+                                <TextBlock Text="{Binding StatusText}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}"
+                                           Margin="2,4,0,0" TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding StatusText}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <ItemsControl ItemsSource="{Binding Groups}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,0,0,12">
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                        <TextBlock Text="{Binding Glyph}" FontFamily="Segoe UI Emoji" FontSize="14"
+                                                                   VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                        <TextBlock Text="{Binding Title}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                    <ItemsControl ItemsSource="{Binding Rows}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Grid Margin="0,3">
+                                                                    <TextBlock Text="{Binding Name}" FontSize="13"
+                                                                               Foreground="{StaticResource TextSecondaryBrush}" />
+                                                                    <TextBlock Text="{Binding ValueText}" Foreground="{Binding ValueBrush}"
+                                                                               FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                                                </Grid>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
                             </StackPanel>
                         </Grid>
                     </Grid>

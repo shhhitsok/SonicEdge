@@ -56,6 +56,11 @@ Built-in one-click Windows gaming tweaks (power plan, Game DVR, background apps,
 latency, telemetry and more) with a **live CPU/RAM monitor** and a **safe Revert** — a
 restore point and settings backup are created before anything changes.
 
+### 🌡 Fans &amp; Sensors
+Live CPU, GPU and motherboard **temperatures and fan speeds** (via LibreHardwareMonitor),
+color-coded by heat and updating in real time. Monitoring only — set fan curves in your BIOS
+or vendor app.
+
 Plus: **remembers your settings** between launches, **auto-updates** from GitHub, and a
 non-destructive config that never clobbers your existing Equalizer APO setup.
 

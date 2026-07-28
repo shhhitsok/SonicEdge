@@ -10,7 +10,7 @@
     <AssemblyName>SonicEdge</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,8 +20,10 @@
 
   <ItemGroup>
     <!-- Used by the integrated Gamer Mode tweak engine (service + WMI/restore-point access). -->
-    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.Management" Version="10.0.2" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <!-- Fans & Sensors tab: read CPU/GPU/motherboard temps and fan speeds. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
   </ItemGroup>
 
 </Project>

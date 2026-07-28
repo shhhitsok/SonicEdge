@@ -3,6 +3,13 @@
 All notable changes to SonicEdge are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1]
+
+### Added
+- **Fans & Sensors** tab — live CPU, GPU and motherboard temperatures and fan speeds
+  (monitoring only) via LibreHardwareMonitor, color-coded by heat. Lazily initialized when
+  the tab is first opened.
+
 ## [1.0.0] — Initial release
 
 ### Added
