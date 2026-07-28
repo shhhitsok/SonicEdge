@@ -1,0 +1,70 @@
+name: Release
+
+# Push a version tag (e.g. `git tag v1.0.0 && git push origin v1.0.0`) and this builds
+# the one-click installer (app + Equalizer APO engine bundled) and attaches it to a
+# GitHub Release. Also ships the standalone exe for users who prefer no installer.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      # Self-contained single-file app → dist/SonicEdge.exe (needs nothing installed).
+      - name: Publish app
+        run: >
+          dotnet publish SonicEdge.csproj -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:EnableCompressionInSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o dist
+
+      # Fetch the Equalizer APO engine to bundle (SourceForge master mirror serves the raw exe).
+      - name: Download audio engine
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force installer/assets | Out-Null
+          $url = "https://master.dl.sourceforge.net/project/equalizerapo/1.4.2/EqualizerAPO-x64-1.4.2.exe?viasf=1"
+          Invoke-WebRequest -Uri $url -OutFile installer/assets/EqualizerAPO-x64-1.4.2.exe -UserAgent "Mozilla/5.0"
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\SonicEdge.iss'
+
+      - name: Stage release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force assets | Out-Null
+          Copy-Item installer/output/SonicEdge-Setup.exe assets/SonicEdge-Setup.exe
+          Copy-Item dist/SonicEdge.exe assets/SonicEdge-portable.exe
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*
+          generate_release_notes: true
+          body: |
+            ## Download
+
+            | File | What it is |
+            |---|---|
+            | **`SonicEdge-Setup.exe`** | **One-click installer** — installs SonicEdge *and* the Equalizer APO audio engine. Start here. |
+            | `SonicEdge-portable.exe` | Standalone app only (for when the engine is already installed). |
+
+            After the installer's engine step, tick your output device and **reboot once** — SonicEdge detects it automatically.

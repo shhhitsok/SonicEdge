@@ -1,0 +1,16 @@
+# Normalize line endings so the repo is consistent across machines.
+* text=auto
+
+*.cs      text eol=crlf
+*.xaml    text eol=crlf
+*.csproj  text eol=crlf
+*.manifest text eol=crlf
+*.iss     text eol=crlf
+*.md      text
+*.yml     text
+*.html    text
+
+# Binary assets — never touch.
+*.png binary
+*.ico binary
+*.exe binary

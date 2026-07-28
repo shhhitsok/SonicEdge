@@ -1,0 +1,17 @@
+# Build output — never commit these. The self-contained exe is ~68 MB and Git
+# blocks pushes over 100 MB; ship binaries as GitHub Release assets instead.
+bin/
+obj/
+dist/
+dist-lite/
+installer/output/
+installer/assets/*.exe
+
+# IDE / editor
+.vs/
+.idea/
+*.user
+*.suo
+
+# Misc
+*.zip

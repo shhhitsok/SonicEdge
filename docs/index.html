@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SonicEdge — Game Audio EQ &amp; Gunfire Tamer for Windows</title>
+<meta name="description" content="A clean Windows audio app for gamers: system-wide EQ, gunfire normalization, 3D spatial audio, mic cleanup, a fun voice changer, and one-click gaming tweaks — all in one installer." />
+
+<!-- EQ-bars favicon (inline, no external files) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234C7DFF'/%3E%3Cstop offset='1' stop-color='%237C5CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='256' height='256' rx='56' fill='url(%23g)'/%3E%3Cg fill='%23fff'%3E%3Crect x='67' y='92' width='22' height='72' rx='11'/%3E%3Crect x='100' y='56' width='22' height='144' rx='11'/%3E%3Crect x='134' y='80' width='22' height='96' rx='11'/%3E%3Crect x='167' y='68' width='22' height='120' rx='11'/%3E%3C/g%3E%3C/svg%3E" />
+
+<style>
+  :root {
+    --bg: #0b0b10;
+    --card: #1a1a22;
+    --card-2: #22222c;
+    --border: #2a2a36;
+    --text: #f0f0f5;
+    --text-2: #9a9aa8;
+    --text-3: #6a6a78;
+    --accent: #5b8cff;
+    --grad: linear-gradient(135deg, #4c7dff, #7c5cff);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 600px at 70% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
+      radial-gradient(900px 500px at 10% 0%, rgba(76, 125, 255, 0.16), transparent 55%),
+      linear-gradient(160deg, #16161f, #0d0d12 55%, #0b0b10);
+    min-height: 100vh;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; }
+  .brand svg { width: 30px; height: 30px; border-radius: 8px; }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { color: var(--text-2); text-decoration: none; font-size: 14.5px; transition: color .15s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* Hero */
+  header { text-align: center; padding: 70px 0 40px; }
+  .hero-mark { width: 92px; height: 92px; border-radius: 22px; margin: 0 auto 26px;
+    box-shadow: 0 18px 50px rgba(92, 108, 255, .35); }
+  h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
+  h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { color: var(--text-2); font-size: clamp(16px, 2.4vw, 20px); max-width: 640px; margin: 18px auto 0; }
+
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 14px 24px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: opacity .15s, background .15s; }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(92, 108, 255, .3); }
+  .btn-primary:hover { opacity: .9; }
+  .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: #2c2c38; }
+  .btn small { font-weight: 400; color: rgba(255,255,255,.7); font-size: 12px; }
+  .btn-ghost small { color: var(--text-3); }
+  .req-note { margin-top: 18px; font-size: 13px; color: var(--text-3); }
+  .req-note a { color: var(--accent); text-decoration: none; }
+
+  /* App preview */
+  .preview { margin: 56px auto 0; max-width: 760px; }
+  .screen { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .screen-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .screen-body { padding: 22px; }
+  .panel-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--text-3); margin-bottom: 10px; }
+  .curve-box { background: #14141b; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+
+  /* Features */
+  section { padding: 64px 0; }
+  .section-head { text-align: center; margin-bottom: 44px; }
+  .section-head h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.01em; }
+  .section-head p { color: var(--text-2); margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .feature { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .feature .ic { width: 42px; height: 42px; border-radius: 11px; background: rgba(91,140,255,.12);
+    display: grid; place-items: center; margin-bottom: 16px; }
+  .feature .ic svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .feature h3 { font-size: 17px; margin-bottom: 7px; }
+  .feature p { color: var(--text-2); font-size: 14.5px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .step { background: linear-gradient(160deg, var(--card), #16161d); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px; position: relative; }
+  .step .n { font-size: 13px; font-weight: 700; color: #fff; background: var(--grad); width: 28px; height: 28px;
+    border-radius: 8px; display: grid; place-items: center; margin-bottom: 14px; }
+  .step h3 { font-size: 16px; margin-bottom: 6px; }
+  .step p { color: var(--text-2); font-size: 14px; }
+  .step code { background: #0d0d12; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px;
+    font-size: 12.5px; color: var(--accent); }
+
+  footer { border-top: 1px solid var(--border); padding: 34px 0 60px; text-align: center; color: var(--text-3); font-size: 13.5px; }
+  footer a { color: var(--text-2); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  .footer-links { display: flex; gap: 22px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 560px) { .nav-links { display: none; } header { padding-top: 40px; } }
+</style>
+</head>
+<body>
+
+<!-- Reusable EQ mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c7dff" /><stop offset="1" stop-color="#7c5cff" />
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 256 256">
+      <rect width="256" height="256" rx="56" fill="url(#mark)" />
+      <g fill="#fff">
+        <rect x="67" y="92" width="22" height="72" rx="11" />
+        <rect x="100" y="56" width="22" height="144" rx="11" />
+        <rect x="134" y="80" width="22" height="96" rx="11" />
+        <rect x="167" y="68" width="22" height="120" rx="11" />
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <nav>
+    <div class="brand"><svg><use href="#logo" /></svg> SonicEdge</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#setup">Setup</a>
+      <a href="https://github.com/shhhitsok/SonicEdge">GitHub</a>
+    </div>
+  </nav>
+
+  <header>
+    <svg class="hero-mark"><use href="#logo" /></svg>
+    <h1>Hear the <span class="g">footsteps</span>,<br />not the gunfire.</h1>
+    <p class="tagline">
+      A clean Windows audio app for FPS players. System-wide EQ and gunfire normalization,
+      a 3D spatial editor, mic cleanup, a fun voice changer, and one-click gaming tweaks —
+      all in one installer.
+    </p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/shhhitsok/SonicEdge/releases/latest">
+        Download installer
+        <small>· one file · sets up everything</small>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/shhhitsok/SonicEdge">
+        View source
+        <small>· Apache-2.0</small>
+      </a>
+    </div>
+    <p class="req-note">
+      One installer — it sets up the audio engine for you. Windows 10 / 11 · 64-bit
+    </p>
+  </header>
+
+  <!-- App preview -->
+  <div class="preview">
+    <div class="screen">
+      <div class="screen-bar">
+        <span class="dot" style="background:#ff5f57"></span>
+        <span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span>
+        <span style="margin-left:8px; font-size:12.5px; color:var(--text-2); display:flex; align-items:center; gap:7px;">
+          <svg width="14" height="14"><use href="#logo" /></svg> SonicEdge
+        </span>
+      </div>
+      <div class="screen-body">
+        <div class="panel-label">FREQUENCY RESPONSE</div>
+        <div class="curve-box">
+          <svg viewBox="0 0 700 170" width="100%" preserveAspectRatio="none" style="display:block">
+            <!-- grid -->
+            <g stroke="#2a2a36" stroke-width="1">
+              <line x1="0" y1="42" x2="700" y2="42" /><line x1="0" y1="127" x2="700" y2="127" />
+              <line x1="175" y1="0" x2="175" y2="170" /><line x1="350" y1="0" x2="350" y2="170" /><line x1="525" y1="0" x2="525" y2="170" />
+            </g>
+            <line x1="0" y1="85" x2="700" y2="85" stroke="#44444f" stroke-width="1.2" />
+            <!-- filled response: footstep boost peak, gunfire dip -->
+            <defs>
+              <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5b8cff" stop-opacity="0.28" />
+                <stop offset="1" stop-color="#5b8cff" stop-opacity="0.03" />
+              </linearGradient>
+              <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4c7dff" /><stop offset="1" stop-color="#7c5cff" />
+              </linearGradient>
+            </defs>
+            <path d="M0,92 C90,90 150,50 235,44 C300,40 340,70 400,120 C450,150 500,132 560,120 C620,110 660,118 700,116 L700,170 L0,170 Z" fill="url(#fill)" />
+            <path d="M0,92 C90,90 150,50 235,44 C300,40 340,70 400,120 C450,150 500,132 560,120 C620,110 660,118 700,116"
+                  fill="none" stroke="url(#line)" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div style="display:flex; gap:9px; margin-top:16px; align-items:flex-end; height:66px;">
+          <!-- little EQ sliders -->
+          <div style="flex:1; text-align:center;">
+            <div style="height:42px; width:4px; background:#3a3a46; border-radius:2px; margin:0 auto; position:relative;">
+              <div style="position:absolute; bottom:8px; left:-6px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--accent);"></div>
+            </div>
+          </div>
+          <div style="flex:1; text-align:center;">
+            <div style="height:42px; width:4px; background:#3a3a46; border-radius:2px; margin:0 auto; position:relative;">
+              <div style="position:absolute; bottom:26px; left:-6px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--accent);"></div>
+            </div>
+          </div>
+          <div style="flex:1; text-align:center;">
+            <div style="height:42px; width:4px; background:#3a3a46; border-radius:2px; margin:0 auto; position:relative;">
+              <div style="position:absolute; bottom:32px; left:-6px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--accent);"></div>
+            </div>
+          </div>
+          <div style="flex:1; text-align:center;">
+            <div style="height:42px; width:4px; background:#3a3a46; border-radius:2px; margin:0 auto; position:relative;">
+              <div style="position:absolute; bottom:4px; left:-6px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--accent);"></div>
+            </div>
+          </div>
+          <div style="flex:1; text-align:center;">
+            <div style="height:42px; width:4px; background:#3a3a46; border-radius:2px; margin:0 auto; position:relative;">
+              <div style="position:absolute; bottom:0; left:-6px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--accent);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="section-head">
+      <h2>Built for competitive ears</h2>
+      <p>Real DSP inside the Windows audio pipeline — near-zero latency, no virtual cables.</p>
+    </div>
+    <div class="grid">
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14v-4M9 18V6M14 15V9M19 13v-2" stroke-linecap="round"/></svg></div>
+        <h3>10-band graphic EQ</h3>
+        <p>31 Hz – 16 kHz, ±12 dB, with a live response curve and automatic clip-safe preamp.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 14 3-9 2 4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Gunfire tamer</h3>
+        <p>Normalizes the sharp 3–6 kHz crack and sizzle of gunfire so loud shots stop stabbing your ears.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0a3 3 0 100 0M6 8a8 8 0 000 8m12-8a8 8 0 010 8" stroke-linecap="round"/></svg></div>
+        <h3>Footstep boost</h3>
+        <p>Lifts the 600 Hz – 1.1 kHz range where footsteps live, for clearer positional cues.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 21h8M12 19v2" stroke-linecap="round"/></svg></div>
+        <h3>Pick your output</h3>
+        <p>Target a specific headset or speaker, or every device at once. Applied live, no restart.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke-linecap="round"/></svg></div>
+        <h3>3D spatial editor</h3>
+        <p>Drag a soundstage puck to set stereo width and headphone crossfeed — out-of-head imaging, no DTS needed.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4M8 21h8" stroke-linecap="round"/></svg></div>
+        <h3>Studio-clean mic</h3>
+        <p>Recording boost, voice-clarity EQ, and RNNoise background-noise removal — cleans your mic, not just playback.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 016 0v3a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3" stroke-linecap="round"/><circle cx="12" cy="10" r="0.5"/></svg></div>
+        <h3>Fun voice changer</h3>
+        <p>Telephone, megaphone, radio, underwater, villain, squeaky — transform your mic with one click.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Gamer Mode &amp; memory</h3>
+        <p>Bundled one-click Windows gaming tweaks with a safe revert, and it remembers all your settings between launches.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7M21 4v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Always up to date</h3>
+        <p>A built-in updater checks GitHub and installs new versions for you — one click, no reinstalling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup -->
+  <section id="setup">
+    <div class="section-head">
+      <h2>Up and running in minutes</h2>
+      <p>One installer bundles SonicEdge and the Equalizer APO engine that does the DSP.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Run the installer</h3>
+        <p>Download <code>SonicEdge-Setup.exe</code> and run it. It installs SonicEdge and the audio engine together — no separate downloads.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Tick your device &amp; reboot</h3>
+        <p>The engine step asks which output (and mic) to enable, then a one-time reboot activates it in Windows.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Open &amp; play</h3>
+        <p>Launch SonicEdge — it auto-detects the engine. Pick a preset like <em>FPS Competitive</em> or dial your own. Changes apply instantly and are remembered.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <a class="btn btn-primary" href="https://github.com/shhhitsok/SonicEdge/releases/latest">Download installer</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="https://github.com/shhhitsok/SonicEdge">GitHub</a>
+      <a href="https://github.com/shhhitsok/SonicEdge/releases">Releases</a>
+      <a href="https://sourceforge.net/projects/equalizerapo/">Equalizer APO</a>
+    </div>
+    SonicEdge · A free, open-source audio equalizer for Windows gamers.
+  </div>
+</footer>
+
+</body>
+</html>
