@@ -51,13 +51,14 @@ jobs:
       - name: Stage release assets
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force assets | Out-Null
-          Copy-Item installer/output/SonicEdge-Setup.exe assets/SonicEdge-Setup.exe
-          Copy-Item dist/SonicEdge.exe assets/SonicEdge-portable.exe
+          # Use a distinct name — 'assets' collides with the repo's Assets/ folder on Windows.
+          New-Item -ItemType Directory -Force release-artifacts | Out-Null
+          Copy-Item installer/output/SonicEdge-Setup.exe release-artifacts/SonicEdge-Setup.exe
+          Copy-Item dist/SonicEdge.exe release-artifacts/SonicEdge-portable.exe
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: assets/*
+          files: release-artifacts/*
           generate_release_notes: true
           body: |
             ## Download
